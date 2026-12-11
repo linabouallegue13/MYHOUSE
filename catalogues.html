@@ -401,7 +401,6 @@
 
     /* Navigation Arrows */
     .stage-arrow {
-      position: fixed;
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
@@ -745,6 +744,46 @@
 
       .catalog-card__thumb {
         height: 190px;
+      }
+
+      .catalogs-overview-band {
+        padding: 2.5rem 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .catalog-masthead__title {
+        font-size: 1.38rem;
+      }
+
+      .catalog-masthead__sub {
+        font-size: 0.84rem;
+      }
+
+      .book-top-actions {
+        width: 100%;
+      }
+
+      .book-btn-action {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+
+      .book-stage-area {
+        min-height: 320px;
+        height: 52vh;
+      }
+
+      .book-page-status {
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        font-size: 0.82rem;
+      }
+
+      .catalog-card__actions .btn {
+        flex: 1 1 auto;
+        text-align: center;
+        justify-content: center;
       }
     }
 
@@ -1299,7 +1338,7 @@
     }
 
     function isPortraitPhone() {
-      return !isLandscapeMode() && (window.innerWidth < 768);
+      return !isLandscapeMode() && (window.innerWidth <= 768);
     }
 
     function calculatePageSizes() {
