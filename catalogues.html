@@ -23,84 +23,133 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
   <style>
-    .catalog-reader-section {
-      padding: var(--space-2xl) 0 var(--space-4xl);
-      background: #111315;
-      background-image:
-        radial-gradient(ellipse at 50% 0%, rgba(184, 151, 120, 0.12) 0%, transparent 60%),
-        radial-gradient(circle at 50% 50%, #1a1e24 0%, #0d0f11 100%);
-      position: relative;
-      min-height: 85vh;
+    /* ============================================================
+       MY HOUSE — ARCHITECTURAL CATALOGUE READER 2026
+       ============================================================ */
+    .catalog-masthead {
+      padding: calc(var(--nav-height) + 2.25rem) 0 1.75rem;
+      background: linear-gradient(180deg, #121417 0%, #17191c 100%);
+      border-bottom: 1px solid rgba(220, 208, 186, 0.16);
+      color: #fff;
+      text-align: center;
     }
 
-    /* Remove container constraint for reader section */
-    .catalog-reader-section>.container {
+    .catalog-masthead__title {
+      font-family: var(--font-serif), serif;
+      font-size: clamp(1.75rem, 3vw, 2.65rem);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      color: #fff;
+      margin: 0.4rem 0 0.5rem;
+    }
+
+    .catalog-masthead__sub {
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 620px;
+      margin: 0 auto;
+      line-height: 1.55;
+    }
+
+    .catalog-reader-section {
+      padding: 1.75rem 0 var(--space-4xl);
+      background: #141619;
+      background-image: radial-gradient(ellipse at 50% 0%, rgba(220, 208, 186, 0.08) 0%, transparent 55%);
+      position: relative;
+    }
+
+    .catalog-reader-section > .container {
       max-width: 100%;
       padding: 0;
     }
 
+    /* Editorial Catalog Switcher Tabs */
     .catalog-tabs-wrap {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 0 2rem;
+      max-width: 1320px;
+      margin: 0 auto 1.25rem;
+      padding: 0 1.5rem;
     }
 
     .catalog-tabs {
       display: flex;
       justify-content: center;
-      gap: 1rem;
-      margin-bottom: 2rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
     }
 
     .catalog-tab-btn {
-      padding: 0.9rem 1.8rem;
-      border-radius: 9999px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      border: 2px solid #dcd0ba;
-      background: #ffffff;
-      color: #17191b;
+      padding: 0.75rem 1.35rem;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(220, 208, 186, 0.25);
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(255, 255, 255, 0.86);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
-      transition: all var(--transition-fast);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+      gap: 0.65rem;
+      transition: all 0.25s ease;
     }
 
     .catalog-tab-btn:hover {
-      color: var(--house-red);
-      border-color: var(--house-red);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(179, 32, 42, 0.25);
-      background: #fffdfa;
+      border-color: var(--sand);
+      background: rgba(220, 208, 186, 0.1);
+      color: #fff;
+      transform: translateY(-1px);
     }
 
     .catalog-tab-btn.active {
-      background: linear-gradient(135deg, var(--house-red) 0%, #88151D 100%);
-      color: #ffffff;
+      background: var(--house-red);
+      color: #fff;
       border-color: var(--house-red);
-      box-shadow: 0 8px 28px rgba(179, 32, 42, 0.45);
+      box-shadow: 0 8px 24px rgba(179, 32, 42, 0.35);
     }
 
     .catalog-tab-badge {
       display: inline-block;
-      padding: 0.2rem 0.65rem;
-      border-radius: 9999px;
-      background: #f4eee3;
-      color: #8a6d3b;
-      border: 1px solid #dcd0ba;
-      font-size: 0.78rem;
-      font-weight: 700;
-      transition: all 0.2s;
+      padding: 0.15rem 0.55rem;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--sand);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
     }
 
     .catalog-tab-btn.active .catalog-tab-badge {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.24);
+      color: #fff;
+    }
+
+    /* Quick Chapter Navigation Pills */
+    .catalog-chapters-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-top: 0.85rem;
+    }
+
+    .chapter-pill {
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chapter-pill:hover,
+    .chapter-pill.active {
+      color: #17191b;
+      background: var(--sand);
+      border-color: var(--sand);
     }
 
     /* Flipbook Outer Frame */
@@ -108,14 +157,13 @@
       width: 100%;
       max-width: 100%;
       margin: 0;
-      background: #14171b;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+      background: #101215;
+      border-top: 1px solid rgba(220, 208, 186, 0.14);
+      border-bottom: 1px solid rgba(220, 208, 186, 0.14);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
       position: relative;
       display: flex;
       flex-direction: column;
-      transition: all 0.3s ease;
     }
 
     /* True Fullscreen Mode */
@@ -123,156 +171,153 @@
     .book-wrapper:-webkit-full-screen,
     .book-wrapper.is-fullscreen {
       position: fixed !important;
-      top: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      bottom: 0 !important;
+      inset: 0 !important;
       width: 100vw !important;
       height: 100vh !important;
+      height: 100dvh !important;
       max-width: 100vw !important;
-      max-height: 100vh !important;
+      max-height: 100dvh !important;
       z-index: 999999 !important;
       background: #0d0f12 !important;
       border: none !important;
-      border-radius: 0 !important;
       margin: 0 !important;
       padding: 0 !important;
     }
 
+    /* Top Control Bar */
     .book-top-bar {
-      padding: 1rem 2rem;
-      background: rgba(255, 255, 255, 0.04);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.75rem 1.75rem;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.75rem;
       z-index: 60;
     }
 
     .book-top-info h3 {
-      font-family: var(--font-heading);
-      font-size: 1.35rem;
+      font-family: var(--font-serif), serif;
+      font-size: 1.25rem;
+      font-weight: 500;
       color: #fff;
-      margin: 0 0 0.25rem 0;
-      letter-spacing: 0.02em;
+      margin: 0;
+      letter-spacing: 0.01em;
     }
 
     .book-top-info p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin: 0;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.58);
+      margin: 0.15rem 0 0;
     }
 
     .book-top-actions {
       display: flex;
-      gap: 0.75rem;
+      gap: 0.5rem;
       align-items: center;
       flex-wrap: wrap;
     }
 
     .book-btn-action {
-      padding: 0.6rem 1.25rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 700;
+      padding: 0.5rem 0.95rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      transition: all 0.25s ease;
+      gap: 0.45rem;
+      transition: all 0.2s ease;
       cursor: pointer;
-      border: 1.5px solid #dcd0ba;
-      background: #ffffff;
-      color: #17191b;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(220, 208, 186, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f6f2ea;
     }
 
     .book-btn-action:hover {
-      background: #fdfaf5;
-      color: var(--house-red);
-      border-color: var(--house-red);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(179, 32, 42, 0.25);
+      background: rgba(220, 208, 186, 0.16);
+      border-color: var(--sand);
+      color: #fff;
     }
 
     .book-btn-fullscreen {
-      background: linear-gradient(135deg, #c9a86a 0%, #a68444 100%);
-      border: 1.5px solid #c9a86a;
+      background: var(--sand);
+      border-color: var(--sand);
       color: #17191b;
-      font-weight: 700;
-      box-shadow: 0 4px 15px rgba(201, 168, 106, 0.4);
     }
 
     .book-btn-fullscreen:hover {
-      background: linear-gradient(135deg, #dfbe80 0%, #b89552 100%);
+      background: #e9dfd0;
+      border-color: #e9dfd0;
       color: #000;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(201, 168, 106, 0.6);
-    }
-
-    .book-btn-pdf {
-      background: #ffffff;
-      color: var(--house-red);
-      border: 1.5px solid var(--house-red);
-    }
-
-    .book-btn-pdf:hover {
-      background: var(--house-red);
-      color: #ffffff;
     }
 
     .book-btn-whatsapp {
-      background: #25D366;
-      color: #0b2214;
-      font-weight: 700;
-      border-color: transparent;
-      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);
+      background: rgba(37, 211, 102, 0.16);
+      border-color: rgba(37, 211, 102, 0.45);
+      color: #8df5b2;
     }
 
     .book-btn-whatsapp:hover {
-      background: #20bd5a;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.5);
+      background: #25D366;
+      border-color: #25D366;
+      color: #0b2214;
     }
 
-    /* Flipbook Viewer Stage - Maximized for Full Viewport */
+    /* Book Viewing Stage */
     .book-stage-area {
       position: relative;
-      padding: 1.5rem 0.5rem;
-      min-height: 72vh;
-      height: 78vh;
+      padding: 1.25rem 0.75rem;
+      min-height: 68vh;
+      height: 76vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #101216;
-      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.8);
+      background: radial-gradient(circle at 50% 45%, #1c2026 0%, #0d0f12 100%);
       perspective: 2500px;
       user-select: none;
       overflow: hidden;
       flex: 1;
+      touch-action: pan-y;
+    }
+
+    /* Zoomed Pan Mode */
+    .book-stage-area.is-zoomed {
+      overflow: auto;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 2rem;
+      cursor: grab;
+      touch-action: pan-x pan-y;
+    }
+
+    .book-stage-area.is-zoomed .open-book {
+      margin: auto;
     }
 
     .book-wrapper:fullscreen .book-stage-area,
     .book-wrapper:-webkit-full-screen .book-stage-area,
     .book-wrapper.is-fullscreen .book-stage-area {
       min-height: 0;
-      height: calc(100vh - 130px);
+      height: calc(100dvh - 112px);
       padding: 0.5rem;
     }
 
-    /* Double Page Book Layout (Open Book Look) */
+    /* Double Page Book Layout */
     .open-book {
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.95);
-      border-radius: 8px;
+      box-shadow:
+        0 28px 75px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
       background: #1a1a1a;
-      transition: transform 0.25s ease;
-      transform-origin: center center;
+      transition: width 0.2s ease, height 0.2s ease;
+      transform-origin: top left;
     }
 
     /* Central Book Spine Shadow */
@@ -282,8 +327,15 @@
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 40px;
-      background: linear-gradient(to right, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.1) 40%, rgba(255, 255, 255, 0.1) 50%, rgba(0, 0, 0, 0.1) 60%, rgba(0, 0, 0, 0.45) 100%);
+      width: 34px;
+      background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.36) 0%,
+        rgba(0, 0, 0, 0.1) 38%,
+        rgba(255, 255, 255, 0.08) 50%,
+        rgba(0, 0, 0, 0.1) 62%,
+        rgba(0, 0, 0, 0.36) 100%
+      );
       pointer-events: none;
       z-index: 20;
     }
@@ -291,19 +343,26 @@
     /* Leaf container */
     .book-leaf {
       position: relative;
-      background: #fff;
+      background: #fcfbf8;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.1);
-      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+      cursor: pointer;
+    }
+
+    .book-leaf.leaf-left {
+      box-shadow: inset -6px 0 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .book-leaf.leaf-right {
+      box-shadow: inset 6px 0 14px rgba(0, 0, 0, 0.08);
     }
 
     .book-leaf img {
       width: 100%;
       height: 100%;
-      object-fit: fill;
+      object-fit: contain;
       display: block;
       pointer-events: none;
     }
@@ -319,270 +378,252 @@
 
     /* Page Turn Animation */
     .book-leaf.turning-forward {
-      animation: turnForward 0.45s ease-in-out;
+      animation: turnForward 0.4s ease-in-out;
       transform-origin: left center;
     }
 
     .book-leaf.turning-backward {
-      animation: turnBackward 0.45s ease-in-out;
+      animation: turnBackward 0.4s ease-in-out;
       transform-origin: right center;
     }
 
     @keyframes turnForward {
-      0% {
-        transform: rotateY(0deg);
-        opacity: 1;
-        filter: brightness(1);
-      }
-
-      50% {
-        transform: rotateY(-40deg);
-        opacity: 0.7;
-        filter: brightness(0.75);
-      }
-
-      100% {
-        transform: rotateY(0deg);
-        opacity: 1;
-        filter: brightness(1);
-      }
+      0% { transform: rotateY(0deg); opacity: 1; }
+      50% { transform: rotateY(-32deg); opacity: 0.78; }
+      100% { transform: rotateY(0deg); opacity: 1; }
     }
 
     @keyframes turnBackward {
-      0% {
-        transform: rotateY(0deg);
-        opacity: 1;
-        filter: brightness(1);
-      }
-
-      50% {
-        transform: rotateY(40deg);
-        opacity: 0.7;
-        filter: brightness(0.75);
-      }
-
-      100% {
-        transform: rotateY(0deg);
-        opacity: 1;
-        filter: brightness(1);
-      }
+      0% { transform: rotateY(0deg); opacity: 1; }
+      50% { transform: rotateY(32deg); opacity: 0.78; }
+      100% { transform: rotateY(0deg); opacity: 1; }
     }
 
     /* Navigation Arrows */
     .stage-arrow {
+      position: fixed;
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 58px;
-      height: 58px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      background: #ffffff;
-      border: 2px solid #c9a86a;
-      color: #17191b;
+      background: rgba(23, 25, 27, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(220, 208, 186, 0.45);
+      color: var(--sand);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 1.6rem;
-      font-weight: bold;
+      font-size: 1.25rem;
       z-index: 50;
-      transition: all 0.25s ease;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
     .stage-arrow:hover {
       background: var(--house-red);
-      color: #ffffff;
+      color: #fff;
       border-color: var(--house-red);
-      transform: translateY(-50%) scale(1.12);
-      box-shadow: 0 12px 30px rgba(179, 32, 42, 0.5);
+      transform: translateY(-50%) scale(1.08);
     }
 
-    .stage-arrow.prev {
-      left: 1.5rem;
-    }
-
-    .stage-arrow.next {
-      right: 1.5rem;
-    }
+    .stage-arrow.prev { left: 1.15rem; }
+    .stage-arrow.next { right: 1.15rem; }
 
     .stage-arrow:disabled {
-      opacity: 0.25;
+      opacity: 0.2;
       cursor: not-allowed;
       pointer-events: none;
-      background: #e0e0e0;
-      border-color: #ccc;
-      color: #999;
     }
 
-    /* Flip hint */
-    .book-hint {
-      position: absolute;
-      bottom: 1.25rem;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(0, 0, 0, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 0.45rem 1.2rem;
-      border-radius: 9999px;
-      color: var(--gold-light);
-      font-size: 0.8rem;
-      letter-spacing: 0.04em;
-      pointer-events: none;
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-    }
-
-    /* Controls Bar Bottom */
+    /* Bottom Controls Bar */
     .book-bottom-bar {
-      padding: 1.25rem 2rem;
-      background: rgba(255, 255, 255, 0.02);
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 0.75rem 1.75rem;
+      background: rgba(255, 255, 255, 0.03);
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1.5rem;
+      gap: 1rem;
       flex-wrap: wrap;
     }
 
-    .book-page-counter {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--gold-light);
+    .book-page-status {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--sand);
+      font-size: 0.88rem;
+      font-weight: 500;
       font-variant-numeric: tabular-nums;
-      min-width: 140px;
+    }
+
+    .book-page-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .book-page-input {
+      width: 52px;
+      padding: 0.25rem 0.4rem;
+      border-radius: 4px;
+      border: 1px solid rgba(220, 208, 186, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .book-page-input:focus {
+      outline: none;
+      border-color: var(--sand);
+      background: rgba(255, 255, 255, 0.14);
     }
 
     .book-slider-wrap {
       flex: 1;
-      max-width: 400px;
+      max-width: 420px;
+      min-width: 140px;
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.75rem;
     }
 
     .book-slider {
       width: 100%;
-      height: 6px;
+      height: 5px;
       border-radius: 3px;
-      background: rgba(255, 255, 255, 0.12);
-      accent-color: var(--gold-primary);
+      background: rgba(255, 255, 255, 0.14);
+      accent-color: var(--sand);
       cursor: pointer;
     }
 
     .book-nav-pills {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.4rem;
     }
 
     .btn-page-ctrl {
-      padding: 0.6rem 1.2rem;
-      background: #ffffff;
-      border: 1.5px solid #dcd0ba;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #17191b;
+      padding: 0.4rem 0.8rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(220, 208, 186, 0.25);
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #f6f2ea;
       cursor: pointer;
       transition: all 0.2s;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     }
 
     .btn-page-ctrl:hover {
       background: var(--house-red);
-      color: #ffffff;
+      color: #fff;
       border-color: var(--house-red);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(179, 32, 42, 0.3);
     }
 
-    /* Catalog Cards Overview Grid */
+    .book-reader-tip {
+      text-align: center;
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.48);
+      padding: 0.5rem 1rem 0;
+      letter-spacing: 0.03em;
+    }
+
+    /* Catalog Cards Overview Section (Warm Ivory Architectural Contrast) */
+    .catalogs-overview-band {
+      background: var(--ivory);
+      padding: var(--space-3xl) 0;
+      border-top: 1px solid rgba(23, 25, 27, 0.08);
+    }
+
     .catalogs-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-      gap: 2rem;
-      margin-top: 4rem;
+      gap: 1.75rem;
+      margin-top: 2rem;
     }
 
     .catalog-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
+      background: #fff;
+      border: 1px solid #e6dfd3;
+      border-radius: 6px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform var(--transition-medium), box-shadow var(--transition-medium), border-color var(--transition-fast);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.2s ease;
     }
 
     .catalog-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-      border-color: var(--gold-primary);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 44px rgba(23, 25, 27, 0.09);
+      border-color: var(--house-red);
     }
 
     .catalog-card__thumb {
-      height: 240px;
+      height: 220px;
       position: relative;
       overflow: hidden;
-      background: #111;
+      background: #f1ece3;
     }
 
     .catalog-card__img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform var(--transition-slow);
+      transition: transform 0.6s ease;
     }
 
     .catalog-card:hover .catalog-card__img {
-      transform: scale(1.05);
+      transform: scale(1.04);
     }
 
     .catalog-card__badge {
       position: absolute;
-      top: 1rem;
-      left: 1rem;
-      padding: 0.35rem 0.85rem;
-      border-radius: 9999px;
-      background: rgba(13, 15, 17, 0.85);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--gold-primary);
-      color: var(--gold-light);
-      font-size: 0.75rem;
+      top: 0.85rem;
+      left: 0.85rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 2px;
+      background: rgba(23, 25, 27, 0.88);
+      color: var(--sand);
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
     .catalog-card__body {
-      padding: 1.75rem;
+      padding: 1.5rem;
       flex: 1;
       display: flex;
       flex-direction: column;
     }
 
     .catalog-card__title {
-      font-family: var(--font-heading);
-      font-size: 1.25rem;
+      font-family: var(--font-serif), serif;
+      font-size: 1.4rem;
+      font-weight: 500;
       margin: 0 0 0.5rem 0;
-      color: var(--text-primary);
+      color: var(--ink);
     }
 
     .catalog-card__desc {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
+      font-size: 0.88rem;
+      color: var(--stone);
       line-height: 1.6;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
       flex: 1;
     }
 
     .catalog-card__actions {
       display: flex;
-      gap: 0.75rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
 
@@ -590,111 +631,106 @@
     .portrait-landscape-tip {
       display: none;
       text-align: center;
-      margin: 0 auto 1.25rem;
-      padding: 0.55rem 1.2rem;
-      background: rgba(184, 151, 120, 0.15);
-      border: 1px dashed var(--gold-primary);
+      margin: 0 auto 1rem;
+      padding: 0.45rem 1rem;
+      background: rgba(220, 208, 186, 0.1);
+      border: 1px dashed rgba(220, 208, 186, 0.5);
       border-radius: 9999px;
-      color: var(--gold-light);
-      font-size: 0.84rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
+      color: var(--sand);
+      font-size: 0.78rem;
+      font-weight: 500;
       max-width: fit-content;
-      animation: pulseTip 2.5s infinite;
-    }
-    @keyframes pulseTip {
-      0%, 100% { transform: scale(1); opacity: 0.95; }
-      50% { transform: scale(1.02); opacity: 1; }
     }
 
-    /* Portrait Only Mobile Styles (Width < 768px & Portrait) */
+    /* Portrait Only Mobile Styles */
     @media (max-width: 768px) and (orientation: portrait) {
+      .catalog-masthead {
+        padding: calc(var(--nav-height) + 1.5rem) 1rem 1.25rem;
+      }
+
       .catalog-tabs-wrap {
         padding: 0 1rem;
       }
 
       .catalog-tabs {
-        gap: 0.6rem;
-        margin-bottom: 1.25rem;
+        gap: 0.5rem;
       }
 
       .catalog-tab-btn {
         width: 100%;
-        justify-content: center;
+        justify-content: space-between;
         padding: 0.65rem 1rem;
-        font-size: 0.85rem;
+        font-size: 0.84rem;
       }
 
-      .catalogs-grid {
-        grid-template-columns: 1fr;
-        gap: 1.25rem;
-        margin-top: 2rem;
+      .catalog-chapters-bar {
+        justify-content: flex-start;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 0.25rem;
+        -webkit-overflow-scrolling: touch;
       }
 
-      .catalog-card__thumb {
-        height: 190px;
-      }
-
-      .book-top-actions {
-        gap: 0.4rem;
-      }
-
-      .book-btn-action {
-        padding: 0.45rem 0.75rem;
-        font-size: 0.78rem;
+      .chapter-pill {
+        white-space: nowrap;
       }
 
       .portrait-landscape-tip {
         display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
+        gap: 0.45rem;
       }
 
       .book-stage-area {
-        min-height: 440px;
-        height: 60vh;
-        padding: 1rem 0.5rem;
+        min-height: 410px;
+        height: 58vh;
+        padding: 0.75rem 0.35rem;
       }
 
       .open-book {
         flex-direction: column;
       }
 
-      .book-spine-shadow {
-        display: none !important;
-      }
-
+      .book-spine-shadow,
       .book-leaf.leaf-left {
         display: none !important;
       }
 
       .stage-arrow {
-        width: 44px;
-        height: 44px;
-        font-size: 1.2rem;
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
       }
 
-      .stage-arrow.prev {
-        left: 0.5rem;
-      }
-
-      .stage-arrow.next {
-        right: 0.5rem;
-      }
+      .stage-arrow.prev { left: 0.4rem; }
+      .stage-arrow.next { right: 0.4rem; }
 
       .book-top-bar {
-        padding: 0.85rem 1rem;
+        padding: 0.75rem 1rem;
       }
 
       .book-top-info h3 {
-        font-size: 1.1rem;
+        font-size: 1.05rem;
+      }
+
+      .book-btn-action {
+        padding: 0.4rem 0.7rem;
+        font-size: 0.76rem;
       }
 
       .book-bottom-bar {
-        padding: 1rem;
+        padding: 0.85rem 1rem;
         flex-direction: column;
         align-items: stretch;
-        gap: 0.75rem;
+        gap: 0.65rem;
+      }
+
+      .book-page-status {
+        justify-content: space-between;
+      }
+
+      .book-slider-wrap {
+        max-width: 100%;
       }
 
       .book-nav-pills {
@@ -702,12 +738,17 @@
         flex-wrap: wrap;
       }
 
-      .book-slider-wrap {
-        max-width: 100%;
+      .catalogs-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .catalog-card__thumb {
+        height: 190px;
       }
     }
 
-    /* Universal Landscape Mode (All Landscape Screens: Mobile, Tablet, Desktop) */
+    /* Universal Landscape Mode (All Landscape Screens) */
     @media (orientation: landscape) {
       .portrait-landscape-tip {
         display: none !important;
@@ -726,116 +767,100 @@
       }
     }
 
-    /* Ultra-Optimized Landscape Fullscreen & Mobile/Tablet Landscape Viewport (Max-Height <= 650px) */
+    /* Compact Landscape Phone/Tablet Fullscreen Optimization */
     @media (orientation: landscape) and (max-height: 650px) {
+      .catalog-masthead {
+        padding: calc(var(--nav-height) + 0.65rem) 1rem 0.65rem;
+      }
+
+      .catalog-masthead__sub,
+      .catalog-chapters-bar,
+      .book-reader-tip {
+        display: none !important;
+      }
+
       .catalog-reader-section {
         padding: 0.5rem 0 1.5rem !important;
       }
 
-      .catalog-tabs {
-        margin-bottom: 0.75rem !important;
-        gap: 0.5rem !important;
+      .catalog-tabs-wrap {
+        margin-bottom: 0.5rem !important;
       }
 
       .catalog-tab-btn {
-        padding: 0.45rem 1rem !important;
-        font-size: 0.82rem !important;
+        padding: 0.4rem 0.9rem !important;
+        font-size: 0.78rem !important;
       }
 
       .catalog-tab-badge {
         display: none;
       }
 
-      /* Compact Top Bar in Landscape */
       .book-top-bar {
         padding: 0.35rem 1rem !important;
-        min-height: 38px !important;
+        min-height: 36px !important;
       }
 
       .book-top-info h3 {
         font-size: 0.92rem !important;
-        margin: 0 !important;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        max-width: 40vw;
+        max-width: 38vw;
       }
 
       .book-top-info p {
         display: none !important;
       }
 
-      .book-top-actions {
-        gap: 0.4rem !important;
-      }
-
       .book-btn-action {
-        padding: 0.32rem 0.75rem !important;
-        font-size: 0.76rem !important;
-        border-radius: 6px !important;
+        padding: 0.3rem 0.7rem !important;
+        font-size: 0.74rem !important;
       }
 
-      /* Stage Area Takes Maximum Viewport in Landscape */
       .book-stage-area {
-        min-height: calc(100vh - 82px) !important;
-        height: calc(100vh - 82px) !important;
+        min-height: calc(100dvh - 80px) !important;
+        height: calc(100dvh - 80px) !important;
         padding: 0.2rem 0.5rem !important;
       }
 
       .book-wrapper:fullscreen .book-stage-area,
       .book-wrapper:-webkit-full-screen .book-stage-area,
       .book-wrapper.is-fullscreen .book-stage-area {
-        height: calc(100vh - 72px) !important;
-        min-height: calc(100vh - 72px) !important;
+        height: calc(100dvh - 72px) !important;
+        min-height: calc(100dvh - 72px) !important;
         padding: 0.15rem 0.25rem !important;
       }
 
-      /* Compact Bottom Bar in Landscape */
       .book-bottom-bar {
         padding: 0.35rem 1rem !important;
-        min-height: 38px !important;
-        gap: 0.75rem !important;
+        min-height: 36px !important;
+        gap: 0.65rem !important;
         flex-direction: row !important;
         align-items: center !important;
-        justify-content: space-between !important;
       }
 
-      .book-page-counter {
-        font-size: 0.8rem !important;
-        min-width: 120px !important;
+      .book-page-status {
+        font-size: 0.78rem !important;
       }
 
       .book-slider-wrap {
-        flex: 1 !important;
-        max-width: 260px !important;
+        max-width: 240px !important;
       }
 
       .btn-page-ctrl {
-        padding: 0.25rem 0.65rem !important;
-        font-size: 0.75rem !important;
-      }
-
-      /* Stage Navigation Arrows */
-      .stage-arrow {
-        width: 38px !important;
-        height: 38px !important;
-        font-size: 1.1rem !important;
-        background: rgba(255, 255, 255, 0.9) !important;
-      }
-
-      .stage-arrow.prev {
-        left: 0.35rem !important;
-      }
-
-      .stage-arrow.next {
-        right: 0.35rem !important;
-      }
-
-      .book-hint {
-        bottom: 0.4rem !important;
-        padding: 0.25rem 0.75rem !important;
+        padding: 0.25rem 0.6rem !important;
         font-size: 0.72rem !important;
       }
+
+      .stage-arrow {
+        width: 36px !important;
+        height: 36px !important;
+        font-size: 1rem !important;
+      }
+
+      .stage-arrow.prev { left: 0.35rem !important; }
+      .stage-arrow.next { right: 0.35rem !important; }
     }
   </style>
   <!-- Vercel Web Analytics for Static HTML -->
@@ -880,65 +905,68 @@
     </div>
   </header>
 
-  <!-- Page Hero -->
-  <section class="page-hero">
-    <div class="page-hero__bg"
-      style="background-image: url('assets/images/headers/hero_collections.jpg'); background-position: center;"></div>
-    <div class="page-hero__overlay"
-      style="background: linear-gradient(180deg, rgba(17, 19, 21, 0.6) 0%, rgba(17, 19, 21, 0.85) 100%);"></div>
-    <div class="page-hero__content reveal revealed">
+  <!-- Compact Editorial Masthead -->
+  <section class="catalog-masthead">
+    <div class="container">
       <span class="section-label" style="color: var(--sand);">ÉDITIONS OFFICIELLES 2026</span>
-      <h1 class="page-hero__title split-text">Catalogues Interactifs 2026</h1>
-      <p class="page-hero__subtitle">Feuilletez nos éditions officielles avec rotation fluide des pages, zooms haute définition et fiches techniques détaillées.</p>
+      <h1 class="catalog-masthead__title">Catalogues Interactifs MY HOUSE</h1>
+      <p class="catalog-masthead__sub">
+        Feuilletez nos éditions officielles en double page, accédez directement aux chapitres ou téléchargez les brochures complètes.
+      </p>
     </div>
   </section>
 
-  <!-- Real Book Reader Section -->
+  <!-- Interactive Book Reader Section -->
   <section class="catalog-reader-section" id="lecteur">
     <div class="catalog-tabs-wrap">
       <!-- Catalog Selector Tabs -->
-      <div class="catalog-tabs reveal">
+      <div class="catalog-tabs">
         <button type="button" class="catalog-tab-btn active" data-catalog="sanitaire">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M4 12h16a2 2 0 0 1 2 2v2a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-2a2 2 0 0 1 2-2z" />
             <path d="M6 12V5a2 2 0 0 1 2-2h3v5" />
           </svg>
-          Sanitaires &amp; Salles de Bain
+          <span>Sanitaires &amp; Salles de Bain</span>
           <span class="catalog-tab-badge">62 pages</span>
         </button>
 
         <button type="button" class="catalog-tab-btn" data-catalog="electromenager">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="3" width="18" height="18" rx="2" />
             <circle cx="12" cy="12" r="4" />
             <path d="M7 6h.01" />
             <path d="M17 6h.01" />
           </svg>
-          Électroménager Contemporain
+          <span>Électroménager Contemporain</span>
           <span class="catalog-tab-badge">29 pages</span>
         </button>
 
         <button type="button" class="catalog-tab-btn" data-catalog="carrelage">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="3" width="7" height="7" />
             <rect x="14" y="3" width="7" height="7" />
             <rect x="14" y="14" width="7" height="7" />
             <rect x="3" y="14" width="7" height="7" />
           </svg>
-          Carrelage &amp; Grès Cérame
-          <span class="catalog-tab-badge">166 pages</span>
+          <span>Carrelage &amp; Grès Cérame</span>
+          <span class="catalog-tab-badge">40 pages HD</span>
         </button>
+      </div>
+
+      <!-- Quick Chapter Jump Pills -->
+      <div class="catalog-chapters-bar" id="chaptersBar"></div>
+    </div>
+
+    <!-- Landscape Rotation Tip for Mobile Portrait -->
+    <div style="text-align: center;">
+      <div class="portrait-landscape-tip" id="portraitTip">
+        <span>↻</span>
+        <span>Tournez l'écran en <strong>mode paysage</strong> pour feuilleter en double page</span>
       </div>
     </div>
 
-    <!-- Landscape Rotation Tip for Mobile -->
-    <div class="portrait-landscape-tip" id="portraitTip">
-      <span>↻</span>
-      <span>Passez votre écran en <strong>mode paysage</strong> pour feuilleter en double page plein écran</span>
-    </div>
-
-    <!-- Real Book Outer Frame (Full-Viewport Width) -->
-    <div class="book-wrapper reveal" id="bookWrapper">
+    <!-- Real Book Outer Frame -->
+    <div class="book-wrapper" id="bookWrapper">
       <!-- Top Bar -->
       <div class="book-top-bar">
         <div class="book-top-info">
@@ -948,13 +976,13 @@
 
         <div class="book-top-actions">
           <button type="button" class="book-btn-action book-btn-fullscreen" id="btnFullscreen"
-            title="Afficher sur tout l'écran">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            title="Afficher en plein écran">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
             </svg>
             <span id="txtFullscreen">Plein Écran</span>
           </button>
-          <button type="button" class="book-btn-action" id="btnZoomIn" title="Agrandir / Réduire les pages">
+          <button type="button" class="book-btn-action" id="btnZoomIn" title="Zoomer pour lire les cotes et détails">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
@@ -964,69 +992,82 @@
             <span>Zoom</span>
           </button>
           <a href="assets/catalogues/catalogue-sanitaires-bains-myhouse.pdf" target="_blank" download
-            id="bookDownloadLink" class="book-btn-action book-btn-pdf">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            id="bookDownloadLink" class="book-btn-action">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
-            <span>Télécharger PDF</span>
+            <span>PDF</span>
           </a>
           <a href="https://wa.me/21651056656?text=Bonjour%20MY%20HOUSE,%20je%20souhaite%20un%20devis%20sur%20une%20r%C3%A9f%C3%A9rence%20de%20votre%20catalogue."
-            target="_blank" class="book-btn-action book-btn-whatsapp">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            target="_blank" rel="noopener" id="bookWhatsappLink" class="book-btn-action book-btn-whatsapp">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
               <path
                 d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.888 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662a11.835 11.835 0 005.712 1.467h.005c6.554 0 11.89-5.336 11.893-11.894 0-3.177-1.238-6.164-3.486-8.413z" />
             </svg>
-            <span>Demander un prix</span>
+            <span>Devis sur cette page</span>
           </a>
         </div>
       </div>
 
       <!-- 3D Book Viewing Stage -->
-      <div class="book-stage-area">
+      <div class="book-stage-area" id="bookStageArea">
         <button type="button" class="stage-arrow prev" id="btnFlipPrev" aria-label="Page précédente">&#10094;</button>
 
         <!-- Double-Page Book Mockup -->
         <div class="open-book is-cover" id="openBook">
-          <div class="book-leaf leaf-left" id="leafLeft">
+          <div class="book-leaf leaf-left" id="leafLeft" title="Page précédente">
             <img id="imgLeft" src="" alt="Page gauche">
           </div>
           <div class="book-spine-shadow"></div>
-          <div class="book-leaf leaf-right" id="leafRight">
+          <div class="book-leaf leaf-right" id="leafRight" title="Page suivante">
             <img id="imgRight" src="assets/catalogues/pages_sanitaire/page_001.jpg" alt="Page de couverture">
           </div>
         </div>
 
         <button type="button" class="stage-arrow next" id="btnFlipNext" aria-label="Page suivante">&#10095;</button>
-
-        <div class="book-hint">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M2 12h20M16 6l6 6-6 6M8 18l-6-6 6-6" />
-          </svg>
-          Cliquez sur les flèches ou glissez sur la page pour défiler
-        </div>
       </div>
 
       <!-- Bottom Controls -->
       <div class="book-bottom-bar">
-        <div class="book-page-counter" id="pageDisplay">Couverture (Page 1 / 62)</div>
+        <div class="book-page-status">
+          <span id="pageDisplay">Couverture (1 / 62)</span>
+          <label class="book-page-jump">
+            <span>Aller à</span>
+            <input type="number" id="pageJumpInput" class="book-page-input" min="1" max="62" value="1" aria-label="Numéro de page">
+          </label>
+        </div>
 
         <div class="book-slider-wrap">
-          <input type="range" class="book-slider" id="bookSlider" min="1" max="62" value="1">
+          <input type="range" class="book-slider" id="bookSlider" min="1" max="62" value="1" aria-label="Curseur des pages">
         </div>
 
         <div class="book-nav-pills">
-          <button type="button" class="btn-page-ctrl" id="btnFirst"> Début</button>
+          <button type="button" class="btn-page-ctrl" id="btnFirst">Début</button>
           <button type="button" class="btn-page-ctrl" id="btnPrev10">-10</button>
           <button type="button" class="btn-page-ctrl" id="btnNext10">+10</button>
-          <button type="button" class="btn-page-ctrl" id="btnLast">Fin </button>
+          <button type="button" class="btn-page-ctrl" id="btnLast">Fin</button>
         </div>
       </div>
     </div>
 
-    <!-- 3 Catalog Presentation Cards -->
+    <div class="book-reader-tip">
+      Astuce : Glissez horizontalement sur la page, utilisez les flèches du clavier ou cliquez sur Zoom pour lire les dimensions techniques.
+    </div>
+  </section>
+
+  <!-- Warm Ivory Overview Band: 3 Catalog Presentation Cards -->
+  <section class="catalogs-overview-band">
     <div class="container">
+      <div class="text-center">
+        <span class="section-label">BIBLIOTHÈQUE OFFICIELLE</span>
+        <h2 class="section-title">Télécharger nos éditions PDF</h2>
+        <p class="section-subtitle section-subtitle--centered" style="color: var(--stone); margin: 0 auto;">
+          Emportez nos catalogues complets sur chantier ou préparez votre visite au showroom MY HOUSE Hammam Sousse.
+        </p>
+      </div>
+
       <div class="catalogs-grid">
         <!-- Card 1 -->
         <div class="catalog-card reveal">
@@ -1041,8 +1082,7 @@
               minéraux ardoisés extra-plats, plans-vasques, bols à poser et parois de douche sur-mesure.</p>
             <div class="catalog-card__actions">
               <button type="button" class="btn btn--primary"
-                onclick="selectCatalog('sanitaire'); document.getElementById('lecteur').scrollIntoView({behavior:'smooth'});">Feuilleter
-                l'ouvrage</button>
+                onclick="selectCatalog('sanitaire'); document.getElementById('lecteur').scrollIntoView({behavior:'smooth'});">Feuilleter</button>
               <a href="assets/catalogues/catalogue-sanitaires-bains-myhouse.pdf" target="_blank" download
                 class="btn btn--outline-dark">Télécharger PDF</a>
             </div>
@@ -1062,8 +1102,7 @@
               induction et gaz sur verre trempé, hottes décoratives &amp; îlot, réfrigérateurs et lave-vaisselle.</p>
             <div class="catalog-card__actions">
               <button type="button" class="btn btn--primary"
-                onclick="selectCatalog('electromenager'); document.getElementById('lecteur').scrollIntoView({behavior:'smooth'});">Feuilleter
-                l'ouvrage</button>
+                onclick="selectCatalog('electromenager'); document.getElementById('lecteur').scrollIntoView({behavior:'smooth'});">Feuilleter</button>
               <a href="assets/catalogues/catalogue-electromenager-myhouse.pdf" target="_blank" download
                 class="btn btn--outline-dark">Télécharger PDF</a>
             </div>
@@ -1075,23 +1114,21 @@
           <div class="catalog-card__thumb">
             <img src="assets/catalogues/pages_carrelage/page_009.jpg" alt="Catalogue Carrelage MY HOUSE"
               class="catalog-card__img" loading="lazy" decoding="async">
-            <span class="catalog-card__badge">166 Pages • Édition Grand Format</span>
+            <span class="catalog-card__badge">40 Pages HD • Grand Format</span>
           </div>
           <div class="catalog-card__body">
             <h3 class="catalog-card__title">Carrelage &amp; Grès Cérame</h3>
-            <p class="catalog-card__desc">L'intégrale des séries grand format en grès cérame émaillé et poli : Volcano,
+            <p class="catalog-card__desc">Sélection grand format en grès cérame émaillé et poli : Volcano,
               Emperador, Carrara Gold, Corniolo, faïences architecturales et collections extérieures.</p>
             <div class="catalog-card__actions">
               <button type="button" class="btn btn--primary"
-                onclick="selectCatalog('carrelage'); document.getElementById('lecteur').scrollIntoView({behavior:'smooth'});">Feuilleter
-                l'ouvrage</button>
+                onclick="selectCatalog('carrelage'); document.getElementById('lecteur').scrollIntoView({behavior:'smooth'});">Feuilleter</button>
               <a href="assets/catalogues/catalogue-carrelage-gres-cerame-myhouse.pdf" target="_blank" download
                 class="btn btn--outline-dark">Télécharger PDF</a>
             </div>
           </div>
         </div>
       </div>
-
     </div>
   </section>
 
@@ -1174,52 +1211,81 @@
     </div>
   </footer>
 
-  <!-- Ultra-Reliable Realistic Double-Page Book Controller -->
+  <!-- Interactive Double-Page Book Controller -->
   <script>
     const CATALOGS = {
       sanitaire: {
-        title: "Catalogue Sanitaires & Salles de Bain — Édition 2026",
+        name: "Sanitaires & Salles de Bain",
+        title: "Catalogue Sanitaires & Bains — Édition 2026",
         subtitle: "Baignoires d'exception, balnéo, receveurs minéraux, vasques & robinetterie",
         folder: "assets/catalogues/pages_sanitaire",
         totalPages: 62,
         pdfUrl: "assets/catalogues/catalogue-sanitaires-bains-myhouse.pdf",
-        ratio: 1521 / 1075
+        ratio: 1521 / 1075,
+        chapters: [
+          { label: "Couverture", page: 1 },
+          { label: "Baignoires Îlots", page: 6 },
+          { label: "Balnéo", page: 11 },
+          { label: "Receveurs Minéraux", page: 22 },
+          { label: "Meubles & Plans", page: 28 },
+          { label: "Vasques & Bols", page: 34 }
+        ]
       },
       electromenager: {
+        name: "Électroménager Contemporain",
         title: "Catalogue Électroménager Contemporain — Édition 2026",
         subtitle: "Fours encastrables, plaques induction & gaz, hottes design, réfrigérateurs",
         folder: "assets/catalogues/pages_electromenager",
         totalPages: 29,
         pdfUrl: "assets/catalogues/catalogue-electromenager-myhouse.pdf",
-        ratio: 1331 / 922
+        ratio: 1331 / 922,
+        chapters: [
+          { label: "Couverture", page: 1 },
+          { label: "Fours Encastrables", page: 4 },
+          { label: "Micro-ondes", page: 10 },
+          { label: "Tables Induction & Gaz", page: 14 },
+          { label: "Hottes & Ventilation", page: 22 }
+        ]
       },
       carrelage: {
+        name: "Carrelage & Grès Cérame",
         title: "Catalogue Carrelage & Grès Cérame — Édition 2026",
         subtitle: "Marbres, pierres naturelles, bétons cirés et faïences murales grand format",
         folder: "assets/catalogues/pages_carrelage",
         totalPages: 40,
         pdfUrl: "assets/catalogues/catalogue-carrelage-gres-cerame-myhouse.pdf",
-        ratio: 1521 / 1075
+        ratio: 1521 / 1075,
+        chapters: [
+          { label: "Couverture", page: 1 },
+          { label: "Effet Marbre", page: 6 },
+          { label: "Pierre & Travertin", page: 16 },
+          { label: "Béton Architectural", page: 26 },
+          { label: "Extérieur & Piscine", page: 34 }
+        ]
       }
     };
 
     let activeKey = 'sanitaire';
-    let currentSpread = 0; // 0 = Cover (page 1), 1 = Pages 2-3, 2 = Pages 4-5...
+    let currentSpread = 0;
     let zoomLevel = 1.0;
 
     const bookWrapper = document.getElementById('bookWrapper');
+    const bookStageArea = document.getElementById('bookStageArea');
     const openBook = document.getElementById('openBook');
     const leafLeft = document.getElementById('leafLeft');
     const leafRight = document.getElementById('leafRight');
     const imgLeft = document.getElementById('imgLeft');
     const imgRight = document.getElementById('imgRight');
     const pageDisplay = document.getElementById('pageDisplay');
+    const pageJumpInput = document.getElementById('pageJumpInput');
     const bookSlider = document.getElementById('bookSlider');
     const btnPrev = document.getElementById('btnFlipPrev');
     const btnNext = document.getElementById('btnFlipNext');
     const btnFullscreen = document.getElementById('btnFullscreen');
     const txtFullscreen = document.getElementById('txtFullscreen');
     const btnZoomIn = document.getElementById('btnZoomIn');
+    const bookWhatsappLink = document.getElementById('bookWhatsappLink');
+    const chaptersBar = document.getElementById('chaptersBar');
 
     function pad(n) {
       return String(n).padStart(3, '0');
@@ -1232,78 +1298,120 @@
       return (winW > winH) || mediaLandscape;
     }
 
+    function isPortraitPhone() {
+      return !isLandscapeMode() && (window.innerWidth < 768);
+    }
+
     function calculatePageSizes() {
       const cat = CATALOGS[activeKey];
       const winW = window.innerWidth;
       const winH = window.innerHeight;
-      const isLandscape = isLandscapeMode();
-      const isPortraitMobile = !isLandscape && (winW < 768);
+      const portraitMobile = isPortraitPhone();
 
-      const stage = document.querySelector('.book-stage-area');
-      const stageW = stage ? stage.clientWidth : winW;
-      const stageH = stage ? stage.clientHeight : Math.max(380, Math.round(winH * 0.75));
+      const stageW = bookStageArea ? bookStageArea.clientWidth : winW;
+      const stageH = bookStageArea ? bookStageArea.clientHeight : Math.max(380, Math.round(winH * 0.75));
 
       let singleW, singleH;
 
-      if (isPortraitMobile) {
-        // Single page mode for portrait phones
+      if (portraitMobile) {
         singleW = Math.min(stageW - 24, 620);
         singleH = Math.round(singleW * cat.ratio);
-        const maxMobileH = stageH - 32;
+        const maxMobileH = stageH - 24;
         if (singleH > maxMobileH) {
           singleH = Math.round(maxMobileH);
           singleW = Math.round(singleH / cat.ratio);
         }
+        singleW = Math.round(singleW * zoomLevel);
+        singleH = Math.round(singleH * zoomLevel);
+        leafLeft.style.width = '0px';
+        leafLeft.style.height = '0px';
+        leafRight.style.width = singleW + 'px';
+        leafRight.style.height = singleH + 'px';
+      } else if (currentSpread === 0) {
+        const maxCoverH = stageH - 16;
+        const maxCoverW = Math.min(stageW - 80, 750);
+        singleH = maxCoverH;
+        singleW = Math.round(singleH / cat.ratio);
+        if (singleW > maxCoverW) {
+          singleW = maxCoverW;
+          singleH = Math.round(singleW * cat.ratio);
+        }
+        singleW = Math.round(singleW * zoomLevel);
+        singleH = Math.round(singleH * zoomLevel);
         leafLeft.style.width = '0px';
         leafLeft.style.height = '0px';
         leafRight.style.width = singleW + 'px';
         leafRight.style.height = singleH + 'px';
       } else {
-        // Landscape / Tablet / Desktop: DOUBLE-PAGE SPREAD!
-        if (currentSpread === 0) {
-          // Cover page: centered single leaf
-          const maxCoverH = stageH - 16;
-          const maxCoverW = Math.min(stageW - 80, 750);
-          singleH = maxCoverH;
-          singleW = Math.round(singleH / cat.ratio);
-          if (singleW > maxCoverW) {
-            singleW = maxCoverW;
-            singleH = Math.round(singleW * cat.ratio);
-          }
-          leafLeft.style.width = '0px';
-          leafLeft.style.height = '0px';
-          leafRight.style.width = singleW + 'px';
-          leafRight.style.height = singleH + 'px';
-        } else {
-          // Open book: 2 leaves side-by-side
-          // Reserve padding for side arrows (compact in landscape mobile ~70px, desktop ~120px)
-          const arrowPadding = winW < 900 ? 76 : 120;
-          const maxSpreadW = stageW - arrowPadding;
-          const maxSpreadH = stageH - 12;
+        const arrowPadding = winW < 900 ? 72 : 120;
+        const maxSpreadW = stageW - arrowPadding;
+        const maxSpreadH = stageH - 12;
 
-          // Fit height first to maximize screen height in landscape
-          singleH = maxSpreadH;
-          singleW = Math.round(singleH / cat.ratio);
+        singleH = maxSpreadH;
+        singleW = Math.round(singleH / cat.ratio);
 
-          // If double page width exceeds available spread width, constrain by width
-          if (singleW * 2 > maxSpreadW) {
-            singleW = Math.floor(maxSpreadW / 2);
-            singleH = Math.round(singleW * cat.ratio);
-          }
-
-          leafLeft.style.width = singleW + 'px';
-          leafLeft.style.height = singleH + 'px';
-          leafRight.style.width = singleW + 'px';
-          leafRight.style.height = singleH + 'px';
+        if (singleW * 2 > maxSpreadW) {
+          singleW = Math.floor(maxSpreadW / 2);
+          singleH = Math.round(singleW * cat.ratio);
         }
+
+        singleW = Math.round(singleW * zoomLevel);
+        singleH = Math.round(singleH * zoomLevel);
+        leafLeft.style.width = singleW + 'px';
+        leafLeft.style.height = singleH + 'px';
+        leafRight.style.width = singleW + 'px';
+        leafRight.style.height = singleH + 'px';
       }
+    }
+
+    function updateWhatsappQuoteLink(pageLabel) {
+      if (!bookWhatsappLink) return;
+      const cat = CATALOGS[activeKey];
+      const msg = `Bonjour MY HOUSE, je souhaite un devis concernant le catalogue ${cat.name} (${pageLabel}).`;
+      bookWhatsappLink.href = `https://wa.me/21651056656?text=${encodeURIComponent(msg)}`;
+    }
+
+    function renderChapters() {
+      if (!chaptersBar) return;
+      const cat = CATALOGS[activeKey];
+      chaptersBar.innerHTML = cat.chapters.map(ch =>
+        `<button type="button" class="chapter-pill" data-page="${ch.page}">${ch.label}</button>`
+      ).join('');
+      chaptersBar.querySelectorAll('.chapter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          goToPage(parseInt(btn.dataset.page, 10));
+        });
+      });
+      updateActiveChapterPill(1);
+    }
+
+    function updateActiveChapterPill(currentPage) {
+      if (!chaptersBar) return;
+      const pills = Array.from(chaptersBar.querySelectorAll('.chapter-pill'));
+      let activePill = pills[0];
+      for (const pill of pills) {
+        const p = parseInt(pill.dataset.page, 10);
+        if (currentPage >= p) activePill = pill;
+      }
+      pills.forEach(p => p.classList.toggle('active', p === activePill));
+    }
+
+    function goToPage(pageNum) {
+      const cat = CATALOGS[activeKey];
+      const p = Math.max(1, Math.min(cat.totalPages, pageNum));
+      const dir = p > parseInt(bookSlider.value, 10) ? 'forward' : 'backward';
+      if (isPortraitPhone()) {
+        currentSpread = p - 1;
+      } else {
+        currentSpread = p <= 1 ? 0 : Math.floor(p / 2);
+      }
+      renderSpread(dir);
     }
 
     function toggleFullscreen() {
       if (!document.fullscreenElement && !bookWrapper.classList.contains('is-fullscreen')) {
         if (bookWrapper.requestFullscreen) {
           bookWrapper.requestFullscreen().then(() => {
-            // Attempt to suggest landscape orientation if supported
             if (screen.orientation && screen.orientation.lock) {
               screen.orientation.lock('landscape').catch(() => {});
             }
@@ -1313,13 +1421,13 @@
         } else {
           bookWrapper.classList.add('is-fullscreen');
         }
-        if (txtFullscreen) txtFullscreen.textContent = 'Quitter Plein Écran';
+        if (txtFullscreen) txtFullscreen.textContent = 'Quitter';
       } else {
         if (document.exitFullscreen && document.fullscreenElement) {
-          document.exitFullscreen().catch(() => { });
+          document.exitFullscreen().catch(() => {});
         }
         if (screen.orientation && screen.orientation.unlock) {
-          try { screen.orientation.unlock(); } catch(e) {}
+          try { screen.orientation.unlock(); } catch (e) {}
         }
         bookWrapper.classList.remove('is-fullscreen');
         if (txtFullscreen) txtFullscreen.textContent = 'Plein Écran';
@@ -1336,7 +1444,7 @@
         bookWrapper.classList.remove('is-fullscreen');
         if (txtFullscreen) txtFullscreen.textContent = 'Plein Écran';
       } else {
-        if (txtFullscreen) txtFullscreen.textContent = 'Quitter Plein Écran';
+        if (txtFullscreen) txtFullscreen.textContent = 'Quitter';
       }
       setTimeout(() => {
         calculatePageSizes();
@@ -1348,23 +1456,27 @@
       btnFullscreen.addEventListener('click', toggleFullscreen);
     }
 
+    function applyZoomUI() {
+      const iconSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>`;
+      if (zoomLevel > 1.0) {
+        bookStageArea.classList.add('is-zoomed');
+        btnZoomIn.innerHTML = `${iconSvg}<span>Zoom ${Math.round(zoomLevel * 100)}%</span>`;
+      } else {
+        bookStageArea.classList.remove('is-zoomed');
+        btnZoomIn.innerHTML = `${iconSvg}<span>Zoom</span>`;
+      }
+      calculatePageSizes();
+    }
+
     function toggleZoom() {
       if (zoomLevel === 1.0) {
-        zoomLevel = 1.35;
-        btnZoomIn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span>Zoom 135%</span>`;
-        openBook.style.transform = 'scale(1.35)';
-        openBook.style.zIndex = '35';
-      } else if (zoomLevel === 1.35) {
-        zoomLevel = 1.7;
-        btnZoomIn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span>Zoom 170%</span>`;
-        openBook.style.transform = 'scale(1.7)';
-        openBook.style.zIndex = '35';
+        zoomLevel = 1.4;
+      } else if (zoomLevel === 1.4) {
+        zoomLevel = 1.8;
       } else {
         zoomLevel = 1.0;
-        btnZoomIn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span>Zoom 100%</span>`;
-        openBook.style.transform = 'scale(1)';
-        openBook.style.zIndex = '1';
       }
+      applyZoomUI();
     }
 
     if (btnZoomIn) {
@@ -1373,9 +1485,7 @@
 
     function renderSpread(direction = null) {
       const cat = CATALOGS[activeKey];
-      const winW = window.innerWidth;
-      const isLandscape = isLandscapeMode();
-      const isPortraitMobile = !isLandscape && (winW < 768);
+      const portraitMobile = isPortraitPhone();
       calculatePageSizes();
 
       if (direction === 'forward') {
@@ -1388,27 +1498,31 @@
         leafLeft.classList.add('turning-backward');
       }
 
-      if (isPortraitMobile) {
-        // Mobile single page mode (only in portrait)
+      if (portraitMobile) {
         openBook.classList.add('is-cover');
         const pNum = Math.min(currentSpread + 1, cat.totalPages);
         imgRight.src = `${cat.folder}/page_${pad(pNum)}.jpg`;
         pageDisplay.textContent = `Page ${pNum} / ${cat.totalPages}`;
         bookSlider.value = pNum;
+        if (pageJumpInput) pageJumpInput.value = pNum;
         btnPrev.disabled = (pNum <= 1);
         btnNext.disabled = (pNum >= cat.totalPages);
+        updateWhatsappQuoteLink(`Page ${pNum}`);
+        updateActiveChapterPill(pNum);
+        preloadAdjacentPages();
         return;
       }
 
-      // Landscape & Desktop: Double-Page Spread
       if (currentSpread === 0) {
-        // Cover
         openBook.classList.add('is-cover');
         imgRight.src = `${cat.folder}/page_001.jpg`;
-        pageDisplay.textContent = `Couverture (Page 1 / ${cat.totalPages})`;
+        pageDisplay.textContent = `Couverture (1 / ${cat.totalPages})`;
         bookSlider.value = 1;
+        if (pageJumpInput) pageJumpInput.value = 1;
         btnPrev.disabled = true;
         btnNext.disabled = false;
+        updateWhatsappQuoteLink('Couverture');
+        updateActiveChapterPill(1);
       } else {
         openBook.classList.remove('is-cover');
         const pLeft = currentSpread * 2;
@@ -1419,15 +1533,19 @@
         if (pRight <= cat.totalPages) {
           imgRight.src = `${cat.folder}/page_${pad(pRight)}.jpg`;
           leafRight.style.visibility = 'visible';
-          pageDisplay.textContent = `Pages ${pLeft} - ${pRight} / ${cat.totalPages}`;
+          pageDisplay.textContent = `Pages ${pLeft}-${pRight} / ${cat.totalPages}`;
+          updateWhatsappQuoteLink(`Pages ${pLeft}-${pRight}`);
         } else {
           leafRight.style.visibility = 'hidden';
-          pageDisplay.textContent = `Page ${pLeft} (Dernière) / ${cat.totalPages}`;
+          pageDisplay.textContent = `Page ${pLeft} / ${cat.totalPages}`;
+          updateWhatsappQuoteLink(`Page ${pLeft}`);
         }
 
         bookSlider.value = pLeft;
+        if (pageJumpInput) pageJumpInput.value = pLeft;
         btnPrev.disabled = false;
         btnNext.disabled = (pLeft >= cat.totalPages || pRight >= cat.totalPages);
+        updateActiveChapterPill(pLeft);
       }
 
       preloadAdjacentPages();
@@ -1452,28 +1570,27 @@
       if (!CATALOGS[key]) return;
       activeKey = key;
       currentSpread = 0;
+      zoomLevel = 1.0;
 
       const cat = CATALOGS[key];
       document.getElementById('bookTitle').textContent = cat.title;
       document.getElementById('bookSubtitle').textContent = cat.subtitle;
       document.getElementById('bookDownloadLink').href = cat.pdfUrl;
       bookSlider.max = cat.totalPages;
+      if (pageJumpInput) pageJumpInput.max = cat.totalPages;
 
       document.querySelectorAll('.catalog-tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.catalog === key);
       });
 
+      renderChapters();
+      applyZoomUI();
       renderSpread();
     }
 
-    // Navigation events
     function flipNext() {
       const cat = CATALOGS[activeKey];
-      const winW = window.innerWidth;
-      const isLandscape = isLandscapeMode();
-      const isPortraitMobile = !isLandscape && (winW < 768);
-
-      if (isPortraitMobile) {
+      if (isPortraitPhone()) {
         if (currentSpread < cat.totalPages - 1) {
           currentSpread++;
           renderSpread('forward');
@@ -1497,12 +1614,15 @@
     btnNext.addEventListener('click', flipNext);
     btnPrev.addEventListener('click', flipPrev);
 
-    // Click right leaf to go forward, left leaf to go backward
-    leafRight.addEventListener('click', flipNext);
-    leafLeft.addEventListener('click', flipPrev);
+    leafRight.addEventListener('click', () => {
+      if (zoomLevel === 1.0) flipNext();
+    });
+    leafLeft.addEventListener('click', () => {
+      if (zoomLevel === 1.0) flipPrev();
+    });
 
-    // Keyboard navigation
     window.addEventListener('keydown', (e) => {
+      if (document.activeElement === pageJumpInput) return;
       if (e.key === 'ArrowRight' || e.key === 'PageDown') {
         flipNext();
       } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
@@ -1513,44 +1633,45 @@
     });
 
     // Touch swipe navigation on book stage for phones & tablets
-    const bookStageArea = document.querySelector('.book-stage-area');
     if (bookStageArea) {
       let touchStartX = 0;
       let touchStartY = 0;
       bookStageArea.addEventListener('touchstart', (e) => {
+        if (zoomLevel > 1.0) return;
         if (e.touches.length === 1) {
           touchStartX = e.touches[0].clientX;
           touchStartY = e.touches[0].clientY;
         }
       }, { passive: true });
       bookStageArea.addEventListener('touchend', (e) => {
+        if (zoomLevel > 1.0) return;
         if (e.changedTouches.length === 1) {
           const dx = e.changedTouches[0].clientX - touchStartX;
           const dy = e.changedTouches[0].clientY - touchStartY;
           if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-            if (dx < 0) {
-              flipNext();
-            } else {
-              flipPrev();
-            }
+            if (dx < 0) flipNext();
+            else flipPrev();
           }
         }
       }, { passive: true });
     }
 
-    // Slider
     bookSlider.addEventListener('input', (e) => {
       const p = parseInt(e.target.value, 10);
-      const winW = window.innerWidth;
-      const isLandscape = isLandscapeMode();
-      const isPortraitMobile = !isLandscape && (winW < 768);
-      if (isPortraitMobile) {
+      if (isPortraitPhone()) {
         currentSpread = p - 1;
       } else {
         currentSpread = p <= 1 ? 0 : Math.floor(p / 2);
       }
       renderSpread();
     });
+
+    if (pageJumpInput) {
+      pageJumpInput.addEventListener('change', (e) => {
+        const p = parseInt(e.target.value, 10);
+        if (!isNaN(p)) goToPage(p);
+      });
+    }
 
     document.getElementById('btnFirst').addEventListener('click', () => {
       currentSpread = 0;
@@ -1559,10 +1680,7 @@
 
     document.getElementById('btnLast').addEventListener('click', () => {
       const cat = CATALOGS[activeKey];
-      const winW = window.innerWidth;
-      const isLandscape = isLandscapeMode();
-      const isPortraitMobile = !isLandscape && (winW < 768);
-      currentSpread = isPortraitMobile ? cat.totalPages - 1 : Math.ceil((cat.totalPages - 1) / 2);
+      currentSpread = isPortraitPhone() ? cat.totalPages - 1 : Math.ceil((cat.totalPages - 1) / 2);
       renderSpread('forward');
     });
 
@@ -1573,22 +1691,17 @@
 
     document.getElementById('btnNext10').addEventListener('click', () => {
       const cat = CATALOGS[activeKey];
-      const winW = window.innerWidth;
-      const isLandscape = isLandscapeMode();
-      const isPortraitMobile = !isLandscape && (winW < 768);
-      const maxSpread = isPortraitMobile ? cat.totalPages - 1 : Math.ceil((cat.totalPages - 1) / 2);
+      const maxSpread = isPortraitPhone() ? cat.totalPages - 1 : Math.ceil((cat.totalPages - 1) / 2);
       currentSpread = Math.min(maxSpread, currentSpread + 5);
       renderSpread('forward');
     });
 
-    // Tab buttons
     document.querySelectorAll('.catalog-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         selectCatalog(btn.dataset.catalog);
       });
     });
 
-    // Window resize & orientation change
     window.addEventListener('resize', () => {
       renderSpread();
     });
@@ -1600,7 +1713,6 @@
       }, 150);
     });
 
-    // Init with URL param support (?cat=sanitaire | ?cat=electromenager | ?cat=carrelage)
     document.addEventListener('DOMContentLoaded', () => {
       const urlParams = new URLSearchParams(window.location.search);
       const catParam = urlParams.get('cat');
@@ -1618,7 +1730,7 @@
   <div id="welcome-guide-backdrop" class="welcome-guide-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="welcome-guide-modal">
       <button type="button" id="welcome-guide-close" class="welcome-guide-close" aria-label="Fermer le guide">&times;</button>
-      
+
       <div class="welcome-guide-header">
         <div class="welcome-guide-badge">✦ BIENVENUE CHEZ MY HOUSE</div>
         <h3 class="welcome-guide-title">Comment préparer votre projet ?</h3>
@@ -1672,6 +1784,5 @@
     <span>Guide : Préparer mon projet</span>
   </button>
 </body>
-
 
 </html>
