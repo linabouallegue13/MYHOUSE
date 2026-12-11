@@ -1164,6 +1164,16 @@ function initWelcomeGuide() {
     }
   }
 
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (backdrop.classList.contains('active')) closeGuide();
+      const qv = document.getElementById('quickview-modal');
+      if (qv && qv.classList.contains('open')) qv.classList.remove('open');
+      const favDrawer = document.getElementById('favorites-drawer');
+      if (favDrawer && favDrawer.classList.contains('open')) favDrawer.classList.remove('open');
+    }
+  });
+
   // Open on trigger pills
   triggerPills.forEach(pill => {
     pill.addEventListener('click', (e) => {

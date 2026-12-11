@@ -7,6 +7,18 @@
   <title>Catalogues Interactifs 2026 | MY HOUSE Showroom Hammam Sousse</title>
   <meta name="description"
     content="Feuilletez en ligne les véritables catalogues reliés MY HOUSE 2026 : Sanitaires & Salles de bain, Électroménager contemporain et Carrelage & Grès cérame d'exception comme un vrai livre.">
+  <link rel="canonical" href="https://myhouse2026.vercel.app/catalogues.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_TN">
+  <meta property="og:site_name" content="MY HOUSE Showroom">
+  <meta property="og:title" content="Catalogues Interactifs 2026 | MY HOUSE Showroom Hammam Sousse">
+  <meta property="og:description" content="Feuilletez en ligne les véritables catalogues reliés MY HOUSE 2026 : Sanitaires & Salles de bain, Électroménager contemporain et Carrelage & Grès cérame d'exception comme un vrai livre.">
+  <meta property="og:url" content="https://myhouse2026.vercel.app/catalogues.html">
+  <meta property="og:image" content="https://myhouse2026.vercel.app/assets/images/headers/hero_collections.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Catalogues Interactifs 2026 | MY HOUSE Showroom Hammam Sousse">
+  <meta name="twitter:description" content="Feuilletez en ligne les véritables catalogues reliés MY HOUSE 2026 : Sanitaires & Salles de bain, Électroménager contemporain et Carrelage & Grès cérame d'exception comme un vrai livre.">
+  <meta name="twitter:image" content="https://myhouse2026.vercel.app/assets/images/headers/hero_collections.jpg">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
@@ -1020,7 +1032,7 @@
         <div class="catalog-card reveal">
           <div class="catalog-card__thumb">
             <img src="assets/catalogues/pages_sanitaire/page_006.jpg" alt="Catalogue Sanitaires MY HOUSE"
-              class="catalog-card__img">
+              class="catalog-card__img" loading="lazy" decoding="async">
             <span class="catalog-card__badge">62 Pages • Relié</span>
           </div>
           <div class="catalog-card__body">
@@ -1041,7 +1053,7 @@
         <div class="catalog-card reveal">
           <div class="catalog-card__thumb">
             <img src="assets/catalogues/pages_electromenager/page_008.jpg" alt="Catalogue Électroménager MY HOUSE"
-              class="catalog-card__img">
+              class="catalog-card__img" loading="lazy" decoding="async">
             <span class="catalog-card__badge">29 Pages • Relié</span>
           </div>
           <div class="catalog-card__body">
@@ -1062,7 +1074,7 @@
         <div class="catalog-card reveal">
           <div class="catalog-card__thumb">
             <img src="assets/catalogues/pages_carrelage/page_009.jpg" alt="Catalogue Carrelage MY HOUSE"
-              class="catalog-card__img">
+              class="catalog-card__img" loading="lazy" decoding="async">
             <span class="catalog-card__badge">166 Pages • Édition Grand Format</span>
           </div>
           <div class="catalog-card__body">
@@ -1417,6 +1429,23 @@
         btnPrev.disabled = false;
         btnNext.disabled = (pLeft >= cat.totalPages || pRight >= cat.totalPages);
       }
+
+      preloadAdjacentPages();
+    }
+
+    function preloadAdjacentPages() {
+      const cat = CATALOGS[activeKey];
+      const nextPages = [
+        (currentSpread + 1) * 2,
+        (currentSpread + 1) * 2 + 1,
+        currentSpread + 2
+      ];
+      nextPages.forEach(p => {
+        if (p >= 1 && p <= cat.totalPages) {
+          const img = new Image();
+          img.src = `${cat.folder}/page_${pad(p)}.jpg`;
+        }
+      });
     }
 
     function selectCatalog(key) {
@@ -1478,8 +1507,36 @@
         flipNext();
       } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
         flipPrev();
+      } else if (e.key === 'Escape' && bookWrapper.classList.contains('is-fullscreen')) {
+        toggleFullscreen();
       }
     });
+
+    // Touch swipe navigation on book stage for phones & tablets
+    const bookStageArea = document.querySelector('.book-stage-area');
+    if (bookStageArea) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      bookStageArea.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      bookStageArea.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length === 1) {
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            if (dx < 0) {
+              flipNext();
+            } else {
+              flipPrev();
+            }
+          }
+        }
+      }, { passive: true });
+    }
 
     // Slider
     bookSlider.addEventListener('input', (e) => {
